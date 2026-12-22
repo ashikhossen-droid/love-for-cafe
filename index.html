@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Love For Cafe — Artisan coffee and fresh morning pastries." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%238E4B22'/%3E%3Cpath d='M11 19h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4Zm11 1h1.5a2.5 2.5 0 0 1 0 5H22' fill='none' stroke='%23FFFDF9' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16.5 15s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.2-3.5 4.3-3.5 4.3Z' fill='%23FFFDF9'/%3E%3C/svg%3E" />
+  <title>Love For Cafe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <canvas id="sunlight-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html" aria-label="Love For Cafe Home">
+        <span class="logo-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8.5" fill="#1F1510" />
+            <path d="M8.5 13.5c2.2-3 5.2-4.6 7.5-4.6s5.3 1.6 7.5 4.6" stroke="#C99846" stroke-width="1.35" stroke-linecap="round" opacity="0.9" />
+            <g transform="translate(16 14.5) rotate(22)">
+              <ellipse cx="0" cy="0" rx="3.4" ry="4.4" fill="#C99846" />
+              <path d="M0 -3.5c-1.2 1.8 1.2 3.6 0 7" stroke="#1F1510" stroke-width="1.05" stroke-linecap="round" />
+            </g>
+            <path d="M22.2 10.6c-.8-1-2.2-.8-2.4.4-.2 1.2 1.7 2.5 2.4 3 .7-.5 2.6-1.8 2.4-3-.2-1.2-1.6-1.4-2.4-.4Z" fill="#DC2B26" />
+            <path d="M7.5 21.8c4.6-1.7 12.2-2.2 17-0.8" stroke="#DC2B26" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M11 25h10" stroke="#FAF2E3" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-title">Love For Cafe</span>
+        </span>
+      </a>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions-group">
+        <button class="bag-pill tabular" type="button" data-open-bag aria-label="Open order drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7Z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+          <span>Order (<span id="bag-count">0</span>)</span>
+        </button>
+
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Clean, Airy Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">স্বাগতম · Welcome</span>
+          <h1 class="hero-h1">
+            Crafted with <em class="italic-accent">Love</em>.
+          </h1>
+          <p class="hero-lead">
+            Small-batch coffee and warm morning pastries.
+          </p>
+          <div class="hero-actions" style="margin-bottom: 0;">
+            <a class="btn btn-primary" href="menu.html">
+              <span>View Menu</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a class="btn btn-outline" href="#table-booking">Book Table</a>
+          </div>
+        </div>
+
+        <div class="hero-frame glass-panel tilt-surface" data-tilt="4">
+          <div class="hero-photo hero-video-wrap" aria-label="Welcome coffee pouring video">
+            <video
+              id="hero-coffee-video"
+              class="hero-video"
+              src="assets/hero_coffee.mp4"
+              poster="assets/drink_latte.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto">
+            </video>
+          </div>
+          <div class="hero-caption hero-video-footer">
+            <span class="reel-pill">
+              <span class="reel-dot" aria-hidden="true"></span>
+              <span>স্বাগতম · Welcome</span>
+            </span>
+            <div class="reel-controls">
+              <button id="hero-video-mute" class="reel-toggle" type="button" aria-pressed="true" aria-label="Unmute video">Unmute</button>
+              <button id="hero-video-toggle" class="reel-toggle" type="button" aria-pressed="false" aria-label="Pause video">Pause</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customizer & Artisans -->
+    <section id="taste-studio" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-h2">Craft Your <em class="italic-accent">Cup</em></h2>
+          <a class="btn btn-outline btn-sm" href="menu.html">View Menu</a>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-card glass-panel tilt-surface" data-tilt="3">
+            <div class="taste-studio-split">
+              <div>
+                <div class="taste-group">
+                  <span class="taste-label">Drink</span>
+                  <div class="taste-pills">
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Espresso" aria-pressed="false">Espresso</button>
+                    <button class="taste-pill is-selected" type="button" data-taste-group="flavor" data-taste-val="Velvet Latte" aria-pressed="true">Velvet Latte</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Iced Cold Brew" aria-pressed="false">Iced Brew</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Spiced Chai" aria-pressed="false">Spiced Chai</button>
+                  </div>
+                </div>
+
+                <div class="taste-group">
+                  <span class="taste-label">Size</span>
+                  <div class="taste-pills">
+                    <button class="taste-pill" type="button" data-taste-group="size" data-taste-val="Small" aria-pressed="false">Small</button>
+                    <button class="taste-pill is-selected" type="button" data-taste-group="size" data-taste-val="Regular" aria-pressed="true">Regular</button>
+                    <button class="taste-pill" type="button" data-taste-group="size" data-taste-val="Large" aria-pressed="false">Large</button>
+                  </div>
+                </div>
+
+                <div class="taste-group">
+                  <span class="taste-label">Roast</span>
+                  <div class="taste-pills">
+                    <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Light Floral" aria-pressed="false">Light</button>
+                    <button class="taste-pill is-selected" type="button" data-taste-group="roast" data-taste-val="Medium Caramel" aria-pressed="true">Medium</button>
+                    <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Rich Dark" aria-pressed="false">Dark</button>
+                  </div>
+                </div>
+
+                <div class="taste-group">
+                  <span class="taste-label">Milk</span>
+                  <div class="taste-pills">
+                    <button class="taste-pill" type="button" data-taste-group="milk" data-taste-val="Black" aria-pressed="false">Black</button>
+                    <button class="taste-pill is-selected" type="button" data-taste-group="milk" data-taste-val="Microfoam" aria-pressed="true">Microfoam</button>
+                    <button class="taste-pill" type="button" data-taste-group="milk" data-taste-val="Oat Silk" aria-pressed="false">Oat</button>
+                  </div>
+                </div>
+
+                <div class="taste-group">
+                  <span class="taste-label">Note</span>
+                  <div class="taste-pills">
+                    <button class="taste-pill" type="button" data-taste-group="note" data-taste-val="Pure" aria-pressed="false">Pure</button>
+                    <button class="taste-pill" type="button" data-taste-group="note" data-taste-val="Caramel" aria-pressed="false">Caramel</button>
+                    <button class="taste-pill is-selected" type="button" data-taste-group="note" data-taste-val="Vanilla" aria-pressed="true">Vanilla</button>
+                    <button class="taste-pill" type="button" data-taste-group="note" data-taste-val="Cardamom" aria-pressed="false">Cardamom</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="vessel-stage">
+                <div id="live-drink-frame" class="live-drink-frame">
+                  <img id="live-drink-photo" src="assets/drink_latte.jpg" alt="Velvet Latte" />
+                  <span id="live-drink-badge" class="live-drink-tag">Regular · Microfoam</span>
+                </div>
+                <div class="brew-bar" aria-hidden="true">
+                  <div id="brew-progress-fill" class="brew-fill"></div>
+                </div>
+                <span id="custom-brew-status" class="brew-status-text">Ready</span>
+              </div>
+            </div>
+
+            <div class="customizer-footer">
+              <div>
+                <h3 id="custom-cup-title" class="customizer-title">Regular Velvet Latte</h3>
+                <span id="custom-cup-spec" class="muted" style="font-size: 0.875rem;">Medium Caramel · Microfoam · Vanilla</span>
+              </div>
+              <div class="customizer-actions">
+                <strong id="custom-cup-price" class="price-lg tabular">৳560</strong>
+                <button id="instant-order-btn" class="btn btn-primary" type="button">Order Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-card glass-panel tilt-surface" data-tilt="3">
+            <h3 class="section-h2" style="font-size: 1.75rem;">Our <em class="italic-accent">Artisans</em></h3>
+
+            <div class="barista-live-box">
+              <div class="barista-photo">
+                <img id="stage-crew-img" src="assets/jane.jpg" alt="Jane Smith — Head Barista" />
+              </div>
+              <div>
+                <h4 id="stage-crew-name" class="barista-name">Jane Smith</h4>
+                <p id="stage-crew-role" class="barista-role">Head Barista</p>
+                <p id="stage-crew-action" class="barista-action">Hand-crafting silky rosette lattes.</p>
+              </div>
+            </div>
+
+            <div class="crew-tabs" role="group" aria-label="Select team member">
+              <button class="crew-btn is-active" type="button" data-crew-id="jane" aria-pressed="true">
+                <img class="crew-mini-img" src="assets/jane.jpg" alt="Jane Smith" />
+                <div>
+                  <span class="crew-mini-name">Jane</span>
+                  <span class="crew-mini-role">Barista</span>
+                </div>
+              </button>
+
+              <button class="crew-btn" type="button" data-crew-id="john" aria-pressed="false">
+                <img class="crew-mini-img" src="assets/john.jpg" alt="John Doe" />
+                <div>
+                  <span class="crew-mini-name">John</span>
+                  <span class="crew-mini-role">Baker</span>
+                </div>
+              </button>
+
+              <button class="crew-btn" type="button" data-crew-id="sarah" aria-pressed="false">
+                <img class="crew-mini-img" src="assets/sarah.jpg" alt="Sarah Johnson" />
+                <div>
+                  <span class="crew-mini-name">Sarah</span>
+                  <span class="crew-mini-role">Manager</span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bean Club & Table Booking -->
+    <section id="table-booking" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="hospitality-grid">
+          <article class="studio-card glass-panel tilt-surface" data-tilt="3">
+            <div>
+              <h2 class="customizer-title" style="font-size: 1.875rem; margin-bottom: 6px;">Bean <em class="italic-accent">Club</em></h2>
+              <p class="muted" style="font-size: 0.9375rem;">300 beans = free cup (<span class="mono">LFC-FREE-CUP</span>).</p>
+
+              <div class="loyalty-box">
+                <div class="loyalty-top">
+                  <span class="mono muted" style="font-size: 0.75rem;">Balance</span>
+                  <strong id="loyalty-points" class="loyalty-points tabular">240 / 300 Beans</strong>
+                </div>
+                <div class="loyalty-meter" aria-hidden="true">
+                  <div id="loyalty-fill" class="loyalty-fill"></div>
+                </div>
+                <div id="stamp-row" class="stamp-row" aria-label="Loyalty stamp progress"></div>
+                <p id="loyalty-tier" class="loyalty-tier">Golden Member · 60 beans left</p>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="claim-beans-btn" class="btn btn-primary" type="button">+20 Beans</button>
+              <button id="redeem-reward-btn" class="btn btn-outline" type="button">Redeem</button>
+            </div>
+            <div id="loyalty-status" class="status-banner" role="status" aria-live="polite"></div>
+          </article>
+
+          <article class="studio-card glass-panel tilt-surface" data-tilt="3">
+            <div>
+              <h2 class="customizer-title" style="font-size: 1.875rem; margin-bottom: 14px;">Book a <em class="italic-accent">Table</em></h2>
+
+              <form id="table-booking-form">
+                <div class="booking-row-2">
+                  <div class="field-group">
+                    <label for="book-name">Name</label>
+                    <input id="book-name" class="field-input" type="text" placeholder="Nadia Rahman" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="book-guests">Guests</label>
+                    <select id="book-guests" class="field-input">
+                      <option value="2 Guests">2 Guests</option>
+                      <option value="4 Guests">4 Guests</option>
+                      <option value="6 Guests">6 Guests</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="booking-row-2">
+                  <div class="field-group">
+                    <label for="book-date">Date</label>
+                    <input id="book-date" class="field-input" type="date" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="book-time">Time</label>
+                    <select id="book-time" class="field-input">
+                      <option value="09:00 AM">09:00 AM</option>
+                      <option value="11:30 AM" selected>11:30 AM</option>
+                      <option value="03:00 PM">03:00 PM</option>
+                      <option value="05:30 PM">05:30 PM</option>
+                      <option value="07:00 PM">07:00 PM</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="book-zone">Seating</label>
+                  <select id="book-zone" class="field-input">
+                    <option value="Sunlit Window">Sunlit Window</option>
+                    <option value="Garden Patio">Garden Patio</option>
+                    <option value="Quiet Corner">Quiet Corner</option>
+                  </select>
+                </div>
+
+                <button class="btn btn-primary btn-full" type="submit">Reserve Table</button>
+              </form>
+            </div>
+            <div id="booking-status" class="status-banner" role="status" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roastery Shop -->
+    <section id="merch-shop" class="section-block reveal-on-scroll">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-h2">Roastery <em class="italic-accent">Shop</em></h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="editorial-card glass-panel tilt-surface" data-tilt="4">
+            <div class="showcase-img-wrap">
+              <img src="assets/merch_beans.jpg" alt="House Caramel Roast coffee bean bag" loading="lazy" />
+            </div>
+            <h3>House Caramel Roast</h3>
+            <div class="merch-footer">
+              <strong class="menu-price tabular">৳1,750</strong>
+              <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-roast" data-name="House Caramel Roast" data-price="1750" data-variant="250g whole beans" data-img="assets/merch_beans.jpg">Order Now</button>
+            </div>
+          </article>
+
+          <article class="editorial-card glass-panel tilt-surface" data-tilt="4">
+            <div class="showcase-img-wrap">
+              <img src="assets/merch_mug.jpg" alt="Porcelain Studio Mug" loading="lazy" />
+            </div>
+            <h3>Porcelain Studio Mug</h3>
+            <div class="merch-footer">
+              <strong class="menu-price tabular">৳2,250</strong>
+              <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-mug" data-name="Porcelain Studio Mug" data-price="2250" data-variant="300ml ceramic mug" data-img="assets/merch_mug.jpg">Order Now</button>
+            </div>
+          </article>
+
+          <article class="editorial-card glass-panel tilt-surface" data-tilt="4">
+            <div class="showcase-img-wrap">
+              <img src="assets/merch_box.jpg" alt="Weekend Pastry and Bean Box" loading="lazy" />
+            </div>
+            <h3>Weekend Gift Box</h3>
+            <div class="merch-footer">
+              <strong class="menu-price tabular">৳2,750</strong>
+              <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-box" data-name="Weekend Gift Box" data-price="2750" data-variant="Pastries + bean pouch" data-img="assets/merch_box.jpg">Order Now</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sleek Hours Strip -->
+    <section class="section-block" style="padding-block: 40px;">
+      <div class="container">
+        <div class="hours-strip glass-panel">
+          <strong style="font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 1.5rem;">Hours</strong>
+          <div class="hours-strip-items tabular">
+            <div class="hours-strip-pair"><span class="muted">Mon–Fri</span><strong class="hours-time">7am – 8pm</strong></div>
+            <div class="hours-strip-pair"><span class="muted">Sat–Sun</span><strong class="hours-time">8am – 6pm</strong></div>
+            <span id="live-open-badge" class="open-badge"><span class="open-dot" aria-hidden="true"></span><span>Open Daily</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Love For Cafe</span>
+        <p class="footer-copy">© 2026 Love For Cafe</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div class="social-row">
+        <a class="social-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3V3Z" /></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg>
+          <span>Twitter</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

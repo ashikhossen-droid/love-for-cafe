@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Love For Cafe Photo Gallery." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%238E4B22'/%3E%3Cpath d='M11 19h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4Zm11 1h1.5a2.5 2.5 0 0 1 0 5H22' fill='none' stroke='%23FFFDF9' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16.5 15s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.2-3.5 4.3-3.5 4.3Z' fill='%23FFFDF9'/%3E%3C/svg%3E" />
+  <title>Gallery — Love For Cafe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <canvas id="sunlight-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html" aria-label="Love For Cafe Home">
+        <span class="logo-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8.5" fill="#1F1510" />
+            <path d="M8.5 13.5c2.2-3 5.2-4.6 7.5-4.6s5.3 1.6 7.5 4.6" stroke="#C99846" stroke-width="1.35" stroke-linecap="round" opacity="0.9" />
+            <g transform="translate(16 14.5) rotate(22)">
+              <ellipse cx="0" cy="0" rx="3.4" ry="4.4" fill="#C99846" />
+              <path d="M0 -3.5c-1.2 1.8 1.2 3.6 0 7" stroke="#1F1510" stroke-width="1.05" stroke-linecap="round" />
+            </g>
+            <path d="M22.2 10.6c-.8-1-2.2-.8-2.4.4-.2 1.2 1.7 2.5 2.4 3 .7-.5 2.6-1.8 2.4-3-.2-1.2-1.6-1.4-2.4-.4Z" fill="#DC2B26" />
+            <path d="M7.5 21.8c4.6-1.7 12.2-2.2 17-0.8" stroke="#DC2B26" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M11 25h10" stroke="#FAF2E3" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-title">Love For Cafe</span>
+        </span>
+      </a>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions-group">
+        <button class="bag-pill tabular" type="button" data-open-bag aria-label="Open order drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+          <span>Order (<span id="bag-count">0</span>)</span>
+        </button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner" style="padding-block: 40px 28px;">
+      <div class="container">
+        <h1 class="hero-h1" style="margin-bottom: 0; font-size: clamp(2.25rem, 4.4vw, 3.5rem);">Our <em class="italic-accent">Gallery</em></h1>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container">
+        <div class="gallery-grid">
+          <figure class="gallery-card glass-panel">
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Cup photo" data-lightbox-src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" data-lightbox-title="Coffee Cup">
+              <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Coffee Cup" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption"><span>Coffee Cup</span><span class="mono muted" style="font-size: 0.75rem;">01</span></figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-panel">
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Shop photo" data-lightbox-src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" data-lightbox-title="Coffee Shop">
+              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee Shop" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption"><span>Coffee Shop</span><span class="mono muted" style="font-size: 0.75rem;">02</span></figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-panel">
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Pastries photo" data-lightbox-src="assets/merch_box.jpg" data-lightbox-title="Pastries">
+              <img src="assets/merch_box.jpg" alt="Freshly baked pastries" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption"><span>Pastries</span><span class="mono muted" style="font-size: 0.75rem;">03</span></figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-panel">
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Beans photo" data-lightbox-src="assets/merch_beans.jpg" data-lightbox-title="Coffee Beans">
+              <img src="assets/merch_beans.jpg" alt="Roasted Coffee Beans" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption"><span>Coffee Beans</span><span class="mono muted" style="font-size: 0.75rem;">04</span></figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-panel">
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Shop Interior photo" data-lightbox-src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85" data-lightbox-title="Coffee Shop Interior">
+              <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85" alt="Coffee Shop Interior" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption"><span>Interior</span><span class="mono muted" style="font-size: 0.75rem;">05</span></figcaption>
+          </figure>
+
+          <figure class="gallery-card glass-panel">
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Latte Art photo" data-lightbox-src="assets/drink_latte.jpg" data-lightbox-title="Latte Art">
+              <img src="assets/drink_latte.jpg" alt="Latte Art" loading="lazy" />
+            </div>
+            <figcaption class="gallery-caption"><span>Latte Art</span><span class="mono muted" style="font-size: 0.75rem;">06</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="gallery-lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <div>
+          <span id="lightbox-title" style="font-family: var(--font-italic); font-style: italic; font-size: 1.25rem;">Photo</span>
+          <span id="lightbox-count" class="mono muted" style="font-size: 0.75rem; margin-left: 10px;">01 / 06</span>
+        </div>
+        <div class="lightbox-nav">
+          <button id="lightbox-prev" class="btn btn-outline btn-sm" type="button" aria-label="Previous photo">Prev</button>
+          <button id="lightbox-next" class="btn btn-outline btn-sm" type="button" aria-label="Next photo">Next</button>
+          <button id="lightbox-close" class="btn btn-primary btn-sm" type="button" aria-label="Close photo viewer">Close</button>
+        </div>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Love For Cafe</span>
+        <p class="footer-copy">© 2026 Love For Cafe</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3V3Z" /></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg>
+          <span>Twitter</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

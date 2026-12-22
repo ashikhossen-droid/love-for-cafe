@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact Love For Cafe." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%238E4B22'/%3E%3Cpath d='M11 19h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4Zm11 1h1.5a2.5 2.5 0 0 1 0 5H22' fill='none' stroke='%23FFFDF9' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16.5 15s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.2-3.5 4.3-3.5 4.3Z' fill='%23FFFDF9'/%3E%3C/svg%3E" />
+  <title>Contact — Love For Cafe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <canvas id="sunlight-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="index.html" aria-label="Love For Cafe Home">
+        <span class="logo-crest" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="8.5" fill="#1F1510" />
+            <path d="M8.5 13.5c2.2-3 5.2-4.6 7.5-4.6s5.3 1.6 7.5 4.6" stroke="#C99846" stroke-width="1.35" stroke-linecap="round" opacity="0.9" />
+            <g transform="translate(16 14.5) rotate(22)">
+              <ellipse cx="0" cy="0" rx="3.4" ry="4.4" fill="#C99846" />
+              <path d="M0 -3.5c-1.2 1.8 1.2 3.6 0 7" stroke="#1F1510" stroke-width="1.05" stroke-linecap="round" />
+            </g>
+            <path d="M22.2 10.6c-.8-1-2.2-.8-2.4.4-.2 1.2 1.7 2.5 2.4 3 .7-.5 2.6-1.8 2.4-3-.2-1.2-1.6-1.4-2.4-.4Z" fill="#DC2B26" />
+            <path d="M7.5 21.8c4.6-1.7 12.2-2.2 17-0.8" stroke="#DC2B26" stroke-width="1.9" stroke-linecap="round" />
+            <path d="M11 25h10" stroke="#FAF2E3" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-title">Love For Cafe</span>
+        </span>
+      </a>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions-group">
+        <button class="bag-pill tabular" type="button" data-open-bag aria-label="Open order drawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
+          <span>Order (<span id="bag-count">0</span>)</span>
+        </button>
+        <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner" style="padding-block: 40px 28px;">
+      <div class="container">
+        <h1 class="hero-h1" style="margin-bottom: 0; font-size: clamp(2.25rem, 4.4vw, 3.5rem);">Contact <em class="italic-accent">Us</em></h1>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="container contact-grid">
+        <div class="content-panel glass-panel">
+          <h2>Message</h2>
+          <form id="contact-form">
+            <div class="field-group">
+              <label for="contact-name">Name</label>
+              <input id="contact-name" class="field-input" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field-group">
+              <label for="contact-email">Email</label>
+              <input id="contact-email" class="field-input" type="email" placeholder="you@example.com" required />
+            </div>
+            <div class="field-group">
+              <label for="contact-subject">Subject</label>
+              <input id="contact-subject" class="field-input" type="text" placeholder="Inquiry" required />
+            </div>
+            <div class="field-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" class="field-input" placeholder="Write your message..." required></textarea>
+            </div>
+            <button class="btn btn-primary btn-full" type="submit">Send Message</button>
+            <div id="contact-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <aside class="content-panel glass-panel">
+          <h2>Visit</h2>
+          <div class="contact-detail-list">
+            <p class="contact-detail-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2"/></svg>
+              <span>123 Coffee Street, City, State 12345</span>
+            </p>
+            <p class="contact-detail-item tabular">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.7a2 2 0 0 1-.4 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2.1Z"/></svg>
+              <a href="tel:+15551234567" style="color: var(--caramel-600);">(555) 123-4567</a>
+            </p>
+            <p class="contact-detail-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              <a href="mailto:hello@localcoffeeshop.com" style="color: var(--caramel-600);">hello@localcoffeeshop.com</a>
+            </p>
+            <p class="contact-detail-item tabular">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Mon–Fri 7am–8pm · Sat–Sun 8am–6pm</span>
+            </p>
+          </div>
+          <div class="map-frame">
+            <iframe title="Love For Cafe Location Map" src="https://www.google.com/maps?q=123+Coffee+Street&output=embed" loading="lazy"></iframe>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-brand-name">Love For Cafe</span>
+        <p class="footer-copy">© 2026 Love For Cafe</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="menu.html">Menu</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3V3Z" /></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="social-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg>
+          <span>Instagram</span>
+        </a>
+        <a class="social-btn" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" /></svg>
+          <span>Twitter</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
