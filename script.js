@@ -617,10 +617,10 @@
   };
 
   const DRINKS = {
-    'Espresso': { img: 'assets/drink_espresso.jpg', basePrice: 440 },
-    'Velvet Latte': { img: 'assets/drink_latte.jpg', basePrice: 560 },
-    'Iced Cold Brew': { img: 'assets/drink_iced.jpg', basePrice: 440 },
-    'Spiced Chai': { img: 'assets/drink_chai.jpg', basePrice: 560 }
+    'Espresso': { img: 'assets/drink_espresso.jpg', basePrice: 440, body: 92, roast: 85, silk: 28 },
+    'Velvet Latte': { img: 'assets/drink_latte.jpg', basePrice: 560, body: 72, roast: 66, silk: 88 },
+    'Iced Cold Brew': { img: 'assets/drink_iced.jpg', basePrice: 440, body: 64, roast: 58, silk: 54 },
+    'Spiced Chai': { img: 'assets/drink_chai.jpg', basePrice: 560, body: 68, roast: 60, silk: 82 }
   };
 
   const SIZE_MOD = {
@@ -633,6 +633,10 @@
   const drinkPhoto = document.getElementById('live-drink-photo');
   const drinkBadge = document.getElementById('live-drink-badge');
   const fillBar = document.getElementById('brew-progress-fill');
+  const haloRing = document.getElementById('brew-halo-ring');
+  const meterBody = document.getElementById('meter-body');
+  const meterRoast = document.getElementById('meter-roast');
+  const meterSilk = document.getElementById('meter-silk');
   const cupTitle = document.getElementById('custom-cup-title');
   const cupSpec = document.getElementById('custom-cup-spec');
   const cupPrice = document.getElementById('custom-cup-price');
@@ -646,6 +650,23 @@
     return Math.max(250, info.basePrice + (SIZE_MOD[taste.size] || 0));
   }
 
+  function updateHaloProgress(pct) {
+    if (fillBar) fillBar.style.width = `${pct}%`;
+    if (haloRing) {
+      const circ = 641;
+      haloRing.style.strokeDashoffset = String(circ - (circ * pct) / 100);
+    }
+  }
+
+  function updateSensoryMeters(info) {
+    const roastBoost = taste.roast === 'Rich Dark' ? 14 : taste.roast === 'Light Floral' ? -14 : 0;
+    const milkBoost = taste.milk === 'Black' ? -30 : taste.milk === 'Oat Silk' ? 10 : 6;
+    const clamp = (v) => Math.max(16, Math.min(100, v));
+    if (meterBody) meterBody.style.width = `${clamp(info.body + (taste.size === 'Large' ? 6 : 0))}%`;
+    if (meterRoast) meterRoast.style.width = `${clamp(info.roast + roastBoost)}%`;
+    if (meterSilk) meterSilk.style.width = `${clamp(info.silk + milkBoost)}%`;
+  }
+
   function renderCustomDrink(animate) {
     const info = DRINKS[taste.flavor] || DRINKS['Velvet Latte'];
     const price = computeCustomPrice();
@@ -653,6 +674,7 @@
     if (cupSpec) cupSpec.textContent = `${taste.roast} · ${taste.milk} · ${taste.note}`;
     if (cupPrice) cupPrice.textContent = formatBDT(price);
     if (drinkBadge) drinkBadge.textContent = `${taste.size} · ${taste.milk}`;
+    updateSensoryMeters(info);
 
     if (drinkPhoto) {
       if (animate) drinkPhoto.style.opacity = '0.35';
@@ -663,19 +685,19 @@
 
     clearInterval(brewTimer);
     if (!animate) {
-      if (fillBar) fillBar.style.width = '100%';
+      updateHaloProgress(100);
       if (cupStatus) cupStatus.textContent = 'Freshly brewed & ready';
       return;
     }
 
     if (drinkFrame) drinkFrame.classList.add('is-brewing');
     let pct = 20;
-    if (fillBar) fillBar.style.width = `${pct}%`;
+    updateHaloProgress(pct);
     if (cupStatus) cupStatus.textContent = `Crafting ${taste.flavor}...`;
 
     brewTimer = setInterval(() => {
       pct = Math.min(100, pct + 20);
-      if (fillBar) fillBar.style.width = `${pct}%`;
+      updateHaloProgress(pct);
       if (pct >= 100) {
         clearInterval(brewTimer);
         if (drinkFrame) drinkFrame.classList.remove('is-brewing');
@@ -942,5 +964,331 @@
       }
       form.reset();
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     13. Circular Orbital Roastery Shop Carousel (Touch / Drag / Click / Arrows)
+     ------------------------------------------------------------------------ */
+  const orbitalStage = document.getElementById('orbital-stage');
+  const orbitalTrack = document.getElementById('orbital-track');
+  const orbitCards = Array.from(document.querySelectorAll('.orbit-card'));
+  const orbitDots = Array.from(document.querySelectorAll('[data-orbit-dot]'));
+  const orbitPrevBtn = document.getElementById('orbit-prev-btn');
+  const orbitNextBtn = document.getElementById('orbit-next-btn');
+  const orbitCounter = document.getElementById('orbit-counter');
+
+  if (orbitalTrack && orbitCards.length > 0) {
+    let activeOrbit = 0;
+    const totalOrbit = orbitCards.length;
+
+    function layoutOrbit(dragPx = 0) {
+      const mobile = window.innerWidth < 768;
+      const spread = mobile ? 148 : 340;
+      const arcDrop = mobile ? 22 : 34;
+
+      orbitCards.forEach((card, idx) => {
+        let diff = idx - activeOrbit;
+        if (diff > totalOrbit / 2) diff -= totalOrbit;
+        if (diff < -totalOrbit / 2) diff += totalOrbit;
+
+        const tx = diff * spread + dragPx * 0.45;
+        const arc = Math.abs(diff) * arcDrop;
+        const scale = diff === 0 ? 1 : mobile ? 0.72 : 0.78;
+        const rot = diff * (mobile ? 4 : 6);
+        const opacity = diff === 0 ? 1 : mobile ? 0.64 : 0.82;
+        const z = diff === 0 ? 12 : 4;
+
+        card.setAttribute('data-orbit-pos', String(diff));
+        card.setAttribute('aria-hidden', String(diff !== 0));
+        card.style.transform = `translate3d(${tx}px, ${arc}px, 0) scale(${scale}) rotate(${rot}deg)`;
+        card.style.opacity = String(opacity);
+        card.style.zIndex = String(z);
+      });
+
+      orbitDots.forEach((dot, idx) => {
+        const isOn = idx === activeOrbit;
+        dot.classList.toggle('is-active', isOn);
+        dot.setAttribute('aria-selected', String(isOn));
+      });
+      if (orbitCounter) {
+        orbitCounter.textContent = `${String(activeOrbit + 1).padStart(2, '0')} / ${String(totalOrbit).padStart(2, '0')}`;
+      }
+    }
+
+    function stepOrbit(delta) {
+      activeOrbit = (activeOrbit + delta + totalOrbit) % totalOrbit;
+      layoutOrbit(0);
+    }
+
+    orbitPrevBtn?.addEventListener('click', () => stepOrbit(-1));
+    orbitNextBtn?.addEventListener('click', () => stepOrbit(1));
+    orbitDots.forEach((dot, idx) => dot.addEventListener('click', () => {
+      activeOrbit = idx;
+      layoutOrbit(0);
+    }));
+
+    orbitCards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        const pos = Number(card.getAttribute('data-orbit-pos'));
+        if (pos !== 0) {
+          activeOrbit = idx;
+          layoutOrbit(0);
+        }
+      });
+    });
+
+    orbitalStage?.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepOrbit(-1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepOrbit(1); }
+    });
+
+    // Touch & pointer swipe with instant snap one-by-one left or right
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let swiping = false;
+    let lastSwipeAt = 0;
+
+    function beginSwipe(x, y, target) {
+      if (target.closest('button')) return;
+      swipeStartX = x;
+      swipeStartY = y;
+      swiping = true;
+      orbitalTrack.classList.add('is-dragging');
+    }
+
+    function moveSwipe(x, y) {
+      if (!swiping) return;
+      const dx = x - swipeStartX;
+      const dy = y - swipeStartY;
+      if (Math.abs(dx) > 10 && Math.abs(dx) >= Math.abs(dy)) {
+        layoutOrbit(dx);
+      }
+    }
+
+    function endSwipe(x) {
+      if (!swiping) return;
+      swiping = false;
+      orbitalTrack.classList.remove('is-dragging');
+      const dx = x - swipeStartX;
+      if (Math.abs(dx) > 32 && Date.now() - lastSwipeAt > 180) {
+        lastSwipeAt = Date.now();
+        stepOrbit(dx < 0 ? 1 : -1);
+      } else {
+        layoutOrbit(0);
+      }
+    }
+
+    orbitalTrack.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      if (t) beginSwipe(t.clientX, t.clientY, e.target);
+    }, { passive: true });
+
+    orbitalTrack.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      if (t) moveSwipe(t.clientX, t.clientY);
+    }, { passive: true });
+
+    orbitalTrack.addEventListener('touchend', (e) => {
+      const t = e.changedTouches[0];
+      if (t) endSwipe(t.clientX);
+    }, { passive: true });
+
+    orbitalTrack.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      beginSwipe(e.clientX, e.clientY, e.target);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      moveSwipe(e.clientX, e.clientY);
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch') return;
+      endSwipe(e.clientX);
+    });
+
+    window.addEventListener('resize', () => layoutOrbit(0));
+    layoutOrbit(0);
+  }
+
+  /* ------------------------------------------------------------------------
+     14. Bidirectional Continuous Scroll-Across-Pages Navigation
+         (Home -> About -> Menu -> Gallery -> Contact, and reverse scrolling up)
+     ------------------------------------------------------------------------ */
+  const PAGE_FLOW = [
+    { slug: 'index', path: 'index.html', title: 'Home' },
+    { slug: 'about', path: 'about.html', title: 'About' },
+    { slug: 'menu', path: 'menu.html', title: 'Menu' },
+    { slug: 'gallery', path: 'gallery.html', title: 'Gallery' },
+    { slug: 'contact', path: 'contact.html', title: 'Contact' }
+  ];
+
+  const currentSlug = (window.location.pathname.replace(/\/+$/, '').split('/').pop() || 'index').replace(/\.html$/i, '') || 'index';
+  const currentIdx = PAGE_FLOW.findIndex((p) => p.slug === currentSlug);
+
+  if (currentIdx !== -1) {
+    const prevPage = currentIdx > 0 ? PAGE_FLOW[currentIdx - 1] : null;
+    const nextPage = currentIdx < PAGE_FLOW.length - 1 ? PAGE_FLOW[currentIdx + 1] : null;
+
+    // Handle scroll entrance direction cleanly when arriving from neighbor page
+    const urlParams = new URLSearchParams(window.location.search);
+    const arriveDir = urlParams.get('scroll');
+    let edgeLockedUntil = Date.now() + 900;
+
+    if (arriveDir === 'down' || arriveDir === 'up') {
+      document.body.classList.add(arriveDir === 'down' ? 'page-enter-down' : 'page-enter-up');
+      if (arriveDir === 'up') {
+        requestAnimationFrame(() => {
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          window.scrollTo({ top: Math.max(0, maxScroll - 96), behavior: 'instant' });
+        });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      urlParams.delete('scroll');
+      const cleanQs = urlParams.toString();
+      history.replaceState(null, '', window.location.pathname + (cleanQs ? `?${cleanQs}` : '') + window.location.hash);
+    }
+
+    // Build unobtrusive floating scroll-edge portal bar
+    const portalBar = document.createElement('div');
+    portalBar.className = 'scroll-portal-bar';
+    portalBar.id = 'scroll-portal-bar';
+    portalBar.setAttribute('aria-live', 'polite');
+    portalBar.innerHTML = `
+      <button id="scroll-portal-btn" class="scroll-portal-btn" type="button">Next Page</button>
+      <div class="scroll-portal-meter" aria-hidden="true"><div id="scroll-portal-fill" class="scroll-portal-fill"></div></div>
+    `;
+    document.body.appendChild(portalBar);
+
+    const portalBtn = portalBar.querySelector('#scroll-portal-btn');
+    const portalFill = portalBar.querySelector('#scroll-portal-fill');
+
+    let edgeDir = null; // 'down' or 'up'
+    let edgeCharge = 0; // 0..100
+    let decayTimer = null;
+    let navigating = false;
+
+    function navigateFlow(targetPage, dir) {
+      if (!targetPage || navigating) return;
+      navigating = true;
+      document.body.classList.add('is-page-leaving');
+      setTimeout(() => {
+        window.location.href = `${targetPage.path}?scroll=${dir}`;
+      }, 180);
+    }
+
+    function updatePortalUI() {
+      if (!edgeDir) {
+        portalBar.classList.remove('is-visible');
+        return;
+      }
+      const target = edgeDir === 'down' ? nextPage : prevPage;
+      if (!target) {
+        portalBar.classList.remove('is-visible');
+        return;
+      }
+      portalBtn.textContent = edgeDir === 'down'
+        ? `Keep scrolling for ${target.title} →`
+        : `↑ Keep scrolling for ${target.title}`;
+      portalBtn.onclick = () => navigateFlow(target, edgeDir);
+      if (portalFill) portalFill.style.width = `${Math.min(100, edgeCharge)}%`;
+      portalBar.classList.add('is-visible');
+    }
+
+    function chargeEdge(dir, stepAmount) {
+      if (navigating || Date.now() < edgeLockedUntil) return;
+      const target = dir === 'down' ? nextPage : prevPage;
+      if (!target) return;
+      if (edgeDir !== dir) {
+        edgeDir = dir;
+        edgeCharge = 0;
+      }
+      edgeCharge = Math.min(100, edgeCharge + stepAmount);
+      updatePortalUI();
+
+      clearTimeout(decayTimer);
+      decayTimer = setTimeout(() => {
+        edgeCharge = 0;
+        if (edgeFillCheck()) updatePortalUI();
+        else { edgeDir = null; updatePortalUI(); }
+      }, 950);
+
+      if (edgeCharge >= 100) {
+        navigateFlow(target, dir);
+      }
+    }
+
+    function isAtBottom() {
+      const docH = document.documentElement.scrollHeight;
+      return window.scrollY + window.innerHeight >= docH - 6;
+    }
+
+    function isAtTop() {
+      return window.scrollY <= 4;
+    }
+
+    function edgeFillCheck() {
+      if (nextPage && isAtBottom()) return 'down';
+      if (prevPage && isAtTop()) return 'up';
+      return null;
+    }
+
+    function isOverlayOrInput(target) {
+      if (!target || !target.closest) return false;
+      return Boolean(
+        drawer.classList.contains('is-open') ||
+        lb?.classList.contains('is-open') ||
+        target.closest('.cart-drawer, .lightbox, input, textarea, select')
+      );
+    }
+
+    window.addEventListener('scroll', () => {
+      const edge = edgeFillCheck();
+      if (!edge) {
+        edgeDir = null;
+        edgeCharge = 0;
+        updatePortalUI();
+      } else if (Date.now() >= edgeLockedUntil) {
+        // Show ready indicator gently once user sits at bottom edge (or after scrolling up to top)
+        if (edge === 'down' && !edgeDir) {
+          edgeDir = 'down';
+          edgeCharge = 0;
+          updatePortalUI();
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('wheel', (e) => {
+      if (isOverlayOrInput(e.target)) return;
+      if (e.deltaY > 12 && nextPage && isAtBottom()) {
+        chargeEdge('down', Math.min(55, Math.max(28, Math.abs(e.deltaY) * 0.45)));
+      } else if (e.deltaY < -12 && prevPage && isAtTop()) {
+        chargeEdge('up', Math.min(55, Math.max(28, Math.abs(e.deltaY) * 0.45)));
+      }
+    }, { passive: true });
+
+    // Mobile vertical edge-overscroll support
+    let touchEdgeStartY = null;
+    window.addEventListener('touchstart', (e) => {
+      if (isOverlayOrInput(e.target) || e.target.closest?.('[data-orbital-stage]')) {
+        touchEdgeStartY = null;
+        return;
+      }
+      touchEdgeStartY = e.touches[0]?.clientY ?? null;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (touchEdgeStartY === null || isOverlayOrInput(e.target)) return;
+      const curY = e.touches[0]?.clientY ?? touchEdgeStartY;
+      const dy = curY - touchEdgeStartY;
+      if (dy < -42 && nextPage && isAtBottom()) {
+        chargeEdge('down', 40);
+        touchEdgeStartY = curY;
+      } else if (dy > 42 && prevPage && isAtTop()) {
+        chargeEdge('up', 40);
+        touchEdgeStartY = curY;
+      }
+    }, { passive: true });
   }
 })();

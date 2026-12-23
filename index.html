@@ -122,39 +122,41 @@
         </div>
 
         <div class="studio-grid">
-          <div class="studio-card glass-panel tilt-surface" data-tilt="3">
+          <div class="studio-card atelier-card glass-panel tilt-surface" data-tilt="3">
             <div class="taste-studio-split">
-              <div>
+              <div class="atelier-controls">
                 <div class="taste-group">
-                  <span class="taste-label">Drink</span>
+                  <span class="taste-label">Signature Drink</span>
                   <div class="taste-pills">
-                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Espresso" aria-pressed="false">Espresso</button>
-                    <button class="taste-pill is-selected" type="button" data-taste-group="flavor" data-taste-val="Velvet Latte" aria-pressed="true">Velvet Latte</button>
-                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Iced Cold Brew" aria-pressed="false">Iced Brew</button>
-                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Spiced Chai" aria-pressed="false">Spiced Chai</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Espresso" aria-pressed="false"><span class="swatch-dot" style="background:#3A2016;"></span>Espresso</button>
+                    <button class="taste-pill is-selected" type="button" data-taste-group="flavor" data-taste-val="Velvet Latte" aria-pressed="true"><span class="swatch-dot" style="background:#C9935B;"></span>Velvet Latte</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Iced Cold Brew" aria-pressed="false"><span class="swatch-dot" style="background:#6B3E26;"></span>Iced Brew</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Spiced Chai" aria-pressed="false"><span class="swatch-dot" style="background:#D9B38C;"></span>Spiced Chai</button>
+                  </div>
+                </div>
+
+                <div class="atelier-pair">
+                  <div class="taste-group">
+                    <span class="taste-label">Cup Size</span>
+                    <div class="taste-pills">
+                      <button class="taste-pill" type="button" data-taste-group="size" data-taste-val="Small" aria-pressed="false">Small</button>
+                      <button class="taste-pill is-selected" type="button" data-taste-group="size" data-taste-val="Regular" aria-pressed="true">Regular</button>
+                      <button class="taste-pill" type="button" data-taste-group="size" data-taste-val="Large" aria-pressed="false">Large</button>
+                    </div>
+                  </div>
+
+                  <div class="taste-group">
+                    <span class="taste-label">Roast Depth</span>
+                    <div class="taste-pills">
+                      <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Light Floral" aria-pressed="false"><span class="swatch-dot" style="background:#C98D52;"></span>Light</button>
+                      <button class="taste-pill is-selected" type="button" data-taste-group="roast" data-taste-val="Medium Caramel" aria-pressed="true"><span class="swatch-dot" style="background:#8E4B22;"></span>Medium</button>
+                      <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Rich Dark" aria-pressed="false"><span class="swatch-dot" style="background:#2A1710;"></span>Dark</button>
+                    </div>
                   </div>
                 </div>
 
                 <div class="taste-group">
-                  <span class="taste-label">Size</span>
-                  <div class="taste-pills">
-                    <button class="taste-pill" type="button" data-taste-group="size" data-taste-val="Small" aria-pressed="false">Small</button>
-                    <button class="taste-pill is-selected" type="button" data-taste-group="size" data-taste-val="Regular" aria-pressed="true">Regular</button>
-                    <button class="taste-pill" type="button" data-taste-group="size" data-taste-val="Large" aria-pressed="false">Large</button>
-                  </div>
-                </div>
-
-                <div class="taste-group">
-                  <span class="taste-label">Roast</span>
-                  <div class="taste-pills">
-                    <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Light Floral" aria-pressed="false">Light</button>
-                    <button class="taste-pill is-selected" type="button" data-taste-group="roast" data-taste-val="Medium Caramel" aria-pressed="true">Medium</button>
-                    <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Rich Dark" aria-pressed="false">Dark</button>
-                  </div>
-                </div>
-
-                <div class="taste-group">
-                  <span class="taste-label">Milk</span>
+                  <span class="taste-label">Milk &amp; Finish</span>
                   <div class="taste-pills">
                     <button class="taste-pill" type="button" data-taste-group="milk" data-taste-val="Black" aria-pressed="false">Black</button>
                     <button class="taste-pill is-selected" type="button" data-taste-group="milk" data-taste-val="Microfoam" aria-pressed="true">Microfoam</button>
@@ -163,7 +165,7 @@
                 </div>
 
                 <div class="taste-group">
-                  <span class="taste-label">Note</span>
+                  <span class="taste-label">Aroma Note</span>
                   <div class="taste-pills">
                     <button class="taste-pill" type="button" data-taste-group="note" data-taste-val="Pure" aria-pressed="false">Pure</button>
                     <button class="taste-pill" type="button" data-taste-group="note" data-taste-val="Caramel" aria-pressed="false">Caramel</button>
@@ -173,15 +175,40 @@
                 </div>
               </div>
 
-              <div class="vessel-stage">
-                <div id="live-drink-frame" class="live-drink-frame">
-                  <img id="live-drink-photo" src="assets/drink_latte.jpg" alt="Velvet Latte" />
+              <div class="vessel-stage atelier-stage">
+                <div class="atelier-orb">
+                  <svg class="brew-halo-svg" viewBox="0 0 216 216" aria-hidden="true">
+                    <circle class="brew-halo-track" cx="108" cy="108" r="102" />
+                    <circle id="brew-halo-ring" class="brew-halo-progress" cx="108" cy="108" r="102" />
+                  </svg>
+                  <div id="live-drink-frame" class="live-drink-frame is-orb">
+                    <img id="live-drink-photo" src="assets/drink_latte.jpg" alt="Velvet Latte" />
+                  </div>
+                  <div class="atelier-steam" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                  </div>
                   <span id="live-drink-badge" class="live-drink-tag">Regular · Microfoam</span>
                 </div>
+
+                <div class="sensory-panel" aria-label="Tasting profile">
+                  <div class="sensory-row">
+                    <span>Body</span>
+                    <div class="sensory-track"><div id="meter-body" class="sensory-fill" style="width: 72%;"></div></div>
+                  </div>
+                  <div class="sensory-row">
+                    <span>Roast</span>
+                    <div class="sensory-track"><div id="meter-roast" class="sensory-fill" style="width: 66%;"></div></div>
+                  </div>
+                  <div class="sensory-row">
+                    <span>Silk</span>
+                    <div class="sensory-track"><div id="meter-silk" class="sensory-fill" style="width: 84%;"></div></div>
+                  </div>
+                </div>
+
                 <div class="brew-bar" aria-hidden="true">
                   <div id="brew-progress-fill" class="brew-fill"></div>
                 </div>
-                <span id="custom-brew-status" class="brew-status-text">Ready</span>
+                <span id="custom-brew-status" class="brew-status-text">Freshly brewed &amp; ready</span>
               </div>
             </div>
 
@@ -325,46 +352,80 @@
       </div>
     </section>
 
-    <!-- Roastery Shop -->
+    <!-- Roastery Shop — Circular Orbital Motion Carousel -->
     <section id="merch-shop" class="section-block reveal-on-scroll">
       <div class="container">
         <div class="section-head">
           <h2 class="section-h2">Roastery <em class="italic-accent">Shop</em></h2>
+          <div class="orbit-nav-controls" role="group" aria-label="Roastery carousel controls">
+            <button id="orbit-prev-btn" class="orbit-arrow-btn" type="button" aria-label="Previous roast item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            </button>
+            <span id="orbit-counter" class="mono muted tabular" style="font-size: 0.8125rem; min-width: 52px; text-align: center;">01 / 03</span>
+            <button id="orbit-next-btn" class="orbit-arrow-btn" type="button" aria-label="Next roast item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6" /></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="grid-3">
-          <article class="editorial-card glass-panel tilt-surface" data-tilt="4">
-            <div class="showcase-img-wrap">
-              <img src="assets/merch_beans.jpg" alt="House Caramel Roast coffee bean bag" loading="lazy" />
-            </div>
-            <h3>House Caramel Roast</h3>
-            <div class="merch-footer">
-              <strong class="menu-price tabular">৳1,750</strong>
-              <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-roast" data-name="House Caramel Roast" data-price="1750" data-variant="250g whole beans" data-img="assets/merch_beans.jpg">Order Now</button>
-            </div>
-          </article>
+        <div id="orbital-stage" class="orbital-stage" data-orbital-stage tabindex="0" aria-roledescription="carousel" aria-label="Roastery Shop items">
+          <div class="orbit-ring-guide" aria-hidden="true"></div>
 
-          <article class="editorial-card glass-panel tilt-surface" data-tilt="4">
-            <div class="showcase-img-wrap">
-              <img src="assets/merch_mug.jpg" alt="Porcelain Studio Mug" loading="lazy" />
-            </div>
-            <h3>Porcelain Studio Mug</h3>
-            <div class="merch-footer">
-              <strong class="menu-price tabular">৳2,250</strong>
-              <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-mug" data-name="Porcelain Studio Mug" data-price="2250" data-variant="300ml ceramic mug" data-img="assets/merch_mug.jpg">Order Now</button>
-            </div>
-          </article>
+          <div id="orbital-track" class="orbital-track">
+            <article class="orbit-card" data-orbit-index="0">
+              <div class="orbit-medallion">
+                <div class="orbit-photo-circle">
+                  <img src="assets/merch_beans.jpg" alt="House Caramel Roast coffee bean bag" draggable="false" />
+                </div>
+              </div>
+              <div class="orbit-info glass-panel">
+                <span class="orbit-tag">250g Whole Beans</span>
+                <h3>House Caramel Roast</h3>
+                <div class="merch-footer">
+                  <strong class="menu-price tabular">৳1,750</strong>
+                  <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-roast" data-name="House Caramel Roast" data-price="1750" data-variant="250g whole beans" data-img="assets/merch_beans.jpg">Order Now</button>
+                </div>
+              </div>
+            </article>
 
-          <article class="editorial-card glass-panel tilt-surface" data-tilt="4">
-            <div class="showcase-img-wrap">
-              <img src="assets/merch_box.jpg" alt="Weekend Pastry and Bean Box" loading="lazy" />
-            </div>
-            <h3>Weekend Gift Box</h3>
-            <div class="merch-footer">
-              <strong class="menu-price tabular">৳2,750</strong>
-              <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-box" data-name="Weekend Gift Box" data-price="2750" data-variant="Pastries + bean pouch" data-img="assets/merch_box.jpg">Order Now</button>
-            </div>
-          </article>
+            <article class="orbit-card" data-orbit-index="1">
+              <div class="orbit-medallion">
+                <div class="orbit-photo-circle">
+                  <img src="assets/merch_mug.jpg" alt="Porcelain Studio Mug" draggable="false" />
+                </div>
+              </div>
+              <div class="orbit-info glass-panel">
+                <span class="orbit-tag">300ml Ceramic</span>
+                <h3>Porcelain Studio Mug</h3>
+                <div class="merch-footer">
+                  <strong class="menu-price tabular">৳2,250</strong>
+                  <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-mug" data-name="Porcelain Studio Mug" data-price="2250" data-variant="300ml ceramic mug" data-img="assets/merch_mug.jpg">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="orbit-card" data-orbit-index="2">
+              <div class="orbit-medallion">
+                <div class="orbit-photo-circle">
+                  <img src="assets/merch_box.jpg" alt="Weekend Pastry and Bean Box" draggable="false" />
+                </div>
+              </div>
+              <div class="orbit-info glass-panel">
+                <span class="orbit-tag">Pastries + Bean Pouch</span>
+                <h3>Weekend Gift Box</h3>
+                <div class="merch-footer">
+                  <strong class="menu-price tabular">৳2,750</strong>
+                  <button class="btn btn-primary btn-sm" type="button" data-add-item data-id="merch-box" data-name="Weekend Gift Box" data-price="2750" data-variant="Pastries + bean pouch" data-img="assets/merch_box.jpg">Order Now</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="orbit-dots-row" role="tablist" aria-label="Choose roastery product">
+            <button class="orbit-dot is-active" type="button" data-orbit-dot="0" aria-label="Show House Caramel Roast" aria-selected="true"></button>
+            <button class="orbit-dot" type="button" data-orbit-dot="1" aria-label="Show Porcelain Studio Mug" aria-selected="false"></button>
+            <button class="orbit-dot" type="button" data-orbit-dot="2" aria-label="Show Weekend Gift Box" aria-selected="false"></button>
+          </div>
         </div>
       </div>
     </section>
