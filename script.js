@@ -14,10 +14,7 @@
   'use strict';
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let mouseX = window.innerWidth * 0.5;
-  let mouseY = window.innerHeight * 0.5;
-  let smoothX = mouseX;
-  let smoothY = mouseY;
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   /* ------------------------------------------------------------------------
      0. Toast Notification Helper
@@ -61,34 +58,22 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Cursor Halo, 3D Tilt & Scroll Reveal
+     2. Desktop 3D Tilt & Scroll Reveal (Zero Mobile Overhead)
      ------------------------------------------------------------------------ */
-  const cursorRing = document.createElement('div');
-  cursorRing.className = 'cursor-ring';
-  cursorRing.setAttribute('aria-hidden', 'true');
-  if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
-    document.body.appendChild(cursorRing);
-    window.addEventListener('pointermove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      cursorRing.classList.add('is-ready');
-      cursorRing.classList.toggle('is-active', Boolean(e.target.closest('a, button, input, textarea, select')));
-    }, { passive: true });
+  if (!reduceMotion && isFinePointer) {
+    document.querySelectorAll('.tilt-surface').forEach((card) => {
+      const maxTilt = Number(card.getAttribute('data-tilt') || '4');
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        card.style.transform = `perspective(1000px) rotateX(${(-py * maxTilt).toFixed(2)}deg) rotateY(${(px * maxTilt).toFixed(2)}deg) translateY(-2px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
   }
-
-  document.querySelectorAll('.tilt-surface').forEach((card) => {
-    if (reduceMotion) return;
-    const maxTilt = Number(card.getAttribute('data-tilt') || '4');
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-      const py = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-      card.style.transform = `perspective(1000px) rotateX(${(-py * maxTilt).toFixed(2)}deg) rotateY(${(px * maxTilt).toFixed(2)}deg) translateY(-2px)`;
-    });
-    card.addEventListener('pointerleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-    });
-  });
 
   const revealTargets = document.querySelectorAll('.reveal-on-scroll');
   if ('IntersectionObserver' in window && revealTargets.length > 0 && !reduceMotion) {
@@ -104,85 +89,9 @@
     // Failsafe so no section ever stays hidden
     setTimeout(() => {
       revealTargets.forEach((el) => el.classList.add('is-visible'));
-    }, 1200);
+    }, 800);
   } else {
     revealTargets.forEach((el) => el.classList.add('is-visible'));
-  }
-
-  /* ------------------------------------------------------------------------
-     3. Dynamic Sunlit Refraction Canvas + Gentle Hover Steam
-     ------------------------------------------------------------------------ */
-  const sunCanvas = document.getElementById('sunlight-canvas');
-  if (sunCanvas && sunCanvas.getContext && !reduceMotion) {
-    const ctx = sunCanvas.getContext('2d');
-    const steamWisps = [];
-    let hoveredRect = null;
-
-    document.querySelectorAll('.hero-photo, .live-drink-frame, .showcase-img-wrap, .menu-photo-wrap, .barista-photo, .gallery-frame').forEach((frame) => {
-      frame.addEventListener('pointerenter', () => { hoveredRect = frame.getBoundingClientRect(); });
-      frame.addEventListener('pointermove', () => { hoveredRect = frame.getBoundingClientRect(); });
-      frame.addEventListener('pointerleave', () => { hoveredRect = null; });
-    });
-
-    function resizeSun() {
-      sunCanvas.width = window.innerWidth;
-      sunCanvas.height = window.innerHeight;
-    }
-    resizeSun();
-    window.addEventListener('resize', resizeSun);
-
-    function drawSunField(now) {
-      const t = now * 0.001;
-      smoothX += (mouseX - smoothX) * 0.12;
-      smoothY += (mouseY - smoothY) * 0.12;
-      cursorRing.style.left = `${smoothX}px`;
-      cursorRing.style.top = `${smoothY}px`;
-
-      ctx.clearRect(0, 0, sunCanvas.width, sunCanvas.height);
-
-      const orb1X = sunCanvas.width * (0.18 + Math.sin(t * 0.22) * 0.06);
-      const orb1Y = sunCanvas.height * (0.24 + Math.cos(t * 0.18) * 0.06);
-      const g1 = ctx.createRadialGradient(orb1X, orb1Y, 20, orb1X, orb1Y, 380);
-      g1.addColorStop(0, 'rgba(192, 116, 59, 0.14)');
-      g1.addColorStop(1, 'rgba(250, 246, 239, 0)');
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, sunCanvas.width, sunCanvas.height);
-
-      const orb2X = sunCanvas.width * (0.82 + Math.cos(t * 0.2) * 0.06);
-      const orb2Y = sunCanvas.height * (0.72 + Math.sin(t * 0.16) * 0.06);
-      const g2 = ctx.createRadialGradient(orb2X, orb2Y, 20, orb2X, orb2Y, 420);
-      g2.addColorStop(0, 'rgba(142, 75, 34, 0.10)');
-      g2.addColorStop(1, 'rgba(250, 246, 239, 0)');
-      ctx.fillStyle = g2;
-      ctx.fillRect(0, 0, sunCanvas.width, sunCanvas.height);
-
-      if (hoveredRect && Math.random() < 0.35) {
-        steamWisps.push({
-          x: hoveredRect.left + hoveredRect.width * (0.28 + Math.random() * 0.44),
-          y: hoveredRect.top + 8,
-          vy: -1.1 - Math.random() * 1.1,
-          vx: (Math.random() - 0.5) * 0.5,
-          r: 4 + Math.random() * 6,
-          life: 0.48
-        });
-      }
-
-      for (let i = steamWisps.length - 1; i >= 0; i--) {
-        const w = steamWisps[i];
-        w.x += w.vx;
-        w.y += w.vy;
-        w.r += 0.16;
-        w.life -= 0.014;
-        ctx.beginPath();
-        ctx.arc(w.x, w.y, w.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(142, 75, 34, ${Math.max(0, w.life * 0.28)})`;
-        ctx.fill();
-        if (w.life <= 0) steamWisps.splice(i, 1);
-      }
-
-      requestAnimationFrame(drawSunField);
-    }
-    requestAnimationFrame(drawSunField);
   }
 
   /* ------------------------------------------------------------------------
@@ -559,54 +468,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Live Barista & Bakery Station Switcher (Real Sunlit Portraits)
-     ------------------------------------------------------------------------ */
-  const CREW = {
-    jane: {
-      name: 'Jane Smith',
-      role: 'Head Barista',
-      img: 'assets/jane.jpg',
-      action: 'Pouring golden morning crema and hand-crafting balanced rosette lattes.'
-    },
-    john: {
-      name: 'John Doe',
-      role: 'Master Baker',
-      img: 'assets/john.jpg',
-      action: 'Baking flaky golden croissants, muffins, and cinnamon rolls fresh every dawn.'
-    },
-    sarah: {
-      name: 'Sarah Johnson',
-      role: 'Cafe Manager',
-      img: 'assets/sarah.jpg',
-      action: 'Curating small-batch roasts and welcoming every neighbor with warmth.'
-    }
-  };
-
-  const stageImg = document.getElementById('stage-crew-img');
-  const stageName = document.getElementById('stage-crew-name');
-  const stageRole = document.getElementById('stage-crew-role');
-  const stageAction = document.getElementById('stage-crew-action');
-
-  document.querySelectorAll('[data-crew-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const data = CREW[btn.getAttribute('data-crew-id')];
-      if (!data) return;
-      document.querySelectorAll('[data-crew-id]').forEach((b) => {
-        b.classList.toggle('is-active', b === btn);
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-      if (stageImg) {
-        stageImg.src = data.img;
-        stageImg.alt = `${data.name} — ${data.role}`;
-      }
-      if (stageName) stageName.textContent = data.name;
-      if (stageRole) stageRole.textContent = data.role;
-      if (stageAction) stageAction.textContent = data.action;
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     8. Photorealistic Drink Customizer (With Size Selector + Real Bag)
+     8. Photorealistic Drink Customizer (With Size Selector + Real Order)
      ------------------------------------------------------------------------ */
   const taste = {
     flavor: 'Velvet Latte',
@@ -1113,13 +975,13 @@
 
   /* ------------------------------------------------------------------------
      14. Bidirectional Continuous Scroll-Across-Pages Navigation
-         (Home -> About -> Menu -> Gallery -> Contact, and reverse scrolling up)
+         (Home -> Menu -> Gallery -> About -> Contact, and reverse scrolling up)
      ------------------------------------------------------------------------ */
   const PAGE_FLOW = [
     { slug: 'index', path: 'index.html', title: 'Home' },
-    { slug: 'about', path: 'about.html', title: 'About' },
     { slug: 'menu', path: 'menu.html', title: 'Menu' },
     { slug: 'gallery', path: 'gallery.html', title: 'Gallery' },
+    { slug: 'about', path: 'about.html', title: 'About' },
     { slug: 'contact', path: 'contact.html', title: 'Contact' }
   ];
 

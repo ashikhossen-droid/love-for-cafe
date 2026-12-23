@@ -6,11 +6,14 @@
   <meta name="description" content="Love For Cafe — Artisan coffee and fresh morning pastries." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%238E4B22'/%3E%3Cpath d='M11 19h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4Zm11 1h1.5a2.5 2.5 0 0 1 0 5H22' fill='none' stroke='%23FFFDF9' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16.5 15s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.2-3.5 4.3-3.5 4.3Z' fill='%23FFFDF9'/%3E%3C/svg%3E" />
   <title>Love For Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600;1,700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600;1,700&display=swap" /></noscript>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <canvas id="sunlight-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav-bar">
@@ -23,9 +26,8 @@
               <ellipse cx="0" cy="0" rx="3.4" ry="4.4" fill="#C99846" />
               <path d="M0 -3.5c-1.2 1.8 1.2 3.6 0 7" stroke="#1F1510" stroke-width="1.05" stroke-linecap="round" />
             </g>
-            <path d="M22.2 10.6c-.8-1-2.2-.8-2.4.4-.2 1.2 1.7 2.5 2.4 3 .7-.5 2.6-1.8 2.4-3-.2-1.2-1.6-1.4-2.4-.4Z" fill="#DC2B26" />
-            <path d="M7.5 21.8c4.6-1.7 12.2-2.2 17-0.8" stroke="#DC2B26" stroke-width="1.9" stroke-linecap="round" />
-            <path d="M11 25h10" stroke="#FAF2E3" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+            <path d="M8 21.5h16" stroke="#FAF2E3" stroke-width="1.4" stroke-linecap="round" opacity="0.9" />
+            <path d="M11 24.8h10" stroke="#C99846" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
           </svg>
         </span>
         <span class="brand-meta">
@@ -35,9 +37,9 @@
 
       <ul id="nav-links" class="nav-links">
         <li><a href="index.html" class="active" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="menu.html">Menu</a></li>
         <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
 
@@ -96,12 +98,11 @@
               muted
               loop
               playsinline
-              preload="auto">
+              preload="metadata">
             </video>
           </div>
           <div class="hero-caption hero-video-footer">
             <span class="reel-pill">
-              <span class="reel-dot" aria-hidden="true"></span>
               <span>স্বাগতম · Welcome</span>
             </span>
             <div class="reel-controls">
@@ -128,10 +129,10 @@
                 <div class="taste-group">
                   <span class="taste-label">Signature Drink</span>
                   <div class="taste-pills">
-                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Espresso" aria-pressed="false"><span class="swatch-dot" style="background:#3A2016;"></span>Espresso</button>
-                    <button class="taste-pill is-selected" type="button" data-taste-group="flavor" data-taste-val="Velvet Latte" aria-pressed="true"><span class="swatch-dot" style="background:#C9935B;"></span>Velvet Latte</button>
-                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Iced Cold Brew" aria-pressed="false"><span class="swatch-dot" style="background:#6B3E26;"></span>Iced Brew</button>
-                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Spiced Chai" aria-pressed="false"><span class="swatch-dot" style="background:#D9B38C;"></span>Spiced Chai</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Espresso" aria-pressed="false">Espresso</button>
+                    <button class="taste-pill is-selected" type="button" data-taste-group="flavor" data-taste-val="Velvet Latte" aria-pressed="true">Velvet Latte</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Iced Cold Brew" aria-pressed="false">Iced Brew</button>
+                    <button class="taste-pill" type="button" data-taste-group="flavor" data-taste-val="Spiced Chai" aria-pressed="false">Spiced Chai</button>
                   </div>
                 </div>
 
@@ -148,9 +149,9 @@
                   <div class="taste-group">
                     <span class="taste-label">Roast Depth</span>
                     <div class="taste-pills">
-                      <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Light Floral" aria-pressed="false"><span class="swatch-dot" style="background:#C98D52;"></span>Light</button>
-                      <button class="taste-pill is-selected" type="button" data-taste-group="roast" data-taste-val="Medium Caramel" aria-pressed="true"><span class="swatch-dot" style="background:#8E4B22;"></span>Medium</button>
-                      <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Rich Dark" aria-pressed="false"><span class="swatch-dot" style="background:#2A1710;"></span>Dark</button>
+                      <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Light Floral" aria-pressed="false">Light</button>
+                      <button class="taste-pill is-selected" type="button" data-taste-group="roast" data-taste-val="Medium Caramel" aria-pressed="true">Medium</button>
+                      <button class="taste-pill" type="button" data-taste-group="roast" data-taste-val="Rich Dark" aria-pressed="false">Dark</button>
                     </div>
                   </div>
                 </div>
@@ -221,47 +222,6 @@
                 <strong id="custom-cup-price" class="price-lg tabular">৳560</strong>
                 <button id="instant-order-btn" class="btn btn-primary" type="button">Order Now</button>
               </div>
-            </div>
-          </div>
-
-          <div class="studio-card glass-panel tilt-surface" data-tilt="3">
-            <h3 class="section-h2" style="font-size: 1.75rem;">Our <em class="italic-accent">Artisans</em></h3>
-
-            <div class="barista-live-box">
-              <div class="barista-photo">
-                <img id="stage-crew-img" src="assets/jane.jpg" alt="Jane Smith — Head Barista" />
-              </div>
-              <div>
-                <h4 id="stage-crew-name" class="barista-name">Jane Smith</h4>
-                <p id="stage-crew-role" class="barista-role">Head Barista</p>
-                <p id="stage-crew-action" class="barista-action">Hand-crafting silky rosette lattes.</p>
-              </div>
-            </div>
-
-            <div class="crew-tabs" role="group" aria-label="Select team member">
-              <button class="crew-btn is-active" type="button" data-crew-id="jane" aria-pressed="true">
-                <img class="crew-mini-img" src="assets/jane.jpg" alt="Jane Smith" />
-                <div>
-                  <span class="crew-mini-name">Jane</span>
-                  <span class="crew-mini-role">Barista</span>
-                </div>
-              </button>
-
-              <button class="crew-btn" type="button" data-crew-id="john" aria-pressed="false">
-                <img class="crew-mini-img" src="assets/john.jpg" alt="John Doe" />
-                <div>
-                  <span class="crew-mini-name">John</span>
-                  <span class="crew-mini-role">Baker</span>
-                </div>
-              </button>
-
-              <button class="crew-btn" type="button" data-crew-id="sarah" aria-pressed="false">
-                <img class="crew-mini-img" src="assets/sarah.jpg" alt="Sarah Johnson" />
-                <div>
-                  <span class="crew-mini-name">Sarah</span>
-                  <span class="crew-mini-role">Manager</span>
-                </div>
-              </button>
             </div>
           </div>
         </div>
@@ -420,13 +380,6 @@
               </div>
             </article>
           </div>
-
-          <div class="orbit-dots-row" role="tablist" aria-label="Choose roastery product">
-            <button class="orbit-dot is-active" type="button" data-orbit-dot="0" aria-label="Show House Caramel Roast" aria-selected="true"></button>
-            <button class="orbit-dot" type="button" data-orbit-dot="1" aria-label="Show Porcelain Studio Mug" aria-selected="false"></button>
-            <button class="orbit-dot" type="button" data-orbit-dot="2" aria-label="Show Weekend Gift Box" aria-selected="false"></button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -438,7 +391,7 @@
           <div class="hours-strip-items tabular">
             <div class="hours-strip-pair"><span class="muted">Mon–Fri</span><strong class="hours-time">7am – 8pm</strong></div>
             <div class="hours-strip-pair"><span class="muted">Sat–Sun</span><strong class="hours-time">8am – 6pm</strong></div>
-            <span id="live-open-badge" class="open-badge"><span class="open-dot" aria-hidden="true"></span><span>Open Daily</span></span>
+            <span id="live-open-badge" class="open-badge"><span>Open Daily</span></span>
           </div>
         </div>
       </div>
@@ -454,9 +407,9 @@
 
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="index.html">Home</a>
-        <a href="about.html">About</a>
         <a href="menu.html">Menu</a>
         <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
 

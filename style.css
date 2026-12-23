@@ -4,7 +4,7 @@
    WCAG AA+ contrast · 4px/8pt rhythm · Zero slop · Responsive 360px–1920px
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600;1,700&display=swap');
+/* Fonts loaded non-blocking via HTML <link> in <head> for instant mobile First Paint */
 
 :root {
   /* --- Primitive Tokens --- */
@@ -99,18 +99,7 @@ body.drawer-open {
   top: 12px;
 }
 
-/* Dynamic Sunlit Lighting Canvas */
-#sunlight-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
-  pointer-events: none;
-}
-
 .site-header,
-.daylight-ribbon,
 main,
 .site-footer {
   position: relative;
@@ -173,32 +162,6 @@ button, input, textarea, select {
   max-width: var(--max-w);
   margin: 0 auto;
   padding-inline: 24px;
-}
-
-/* --- Subtle Cursor Halo (Desktop Fine Pointer) --- */
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 32px;
-  height: 32px;
-  border: 1.5px solid rgba(142, 75, 34, 0.55);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 900;
-  transform: translate(-50%, -50%);
-  transition: width var(--dur-exit) var(--ease-craft), height var(--dur-exit) var(--ease-craft), border-color var(--dur-exit) var(--ease-craft), opacity var(--dur-exit) var(--ease-craft);
-  opacity: 0;
-}
-
-.cursor-ring.is-ready {
-  opacity: 0.72;
-}
-
-.cursor-ring.is-active {
-  width: 48px;
-  height: 48px;
-  border-color: var(--espresso-950);
 }
 
 /* --- Glassmorphism Panels & Tilt --- */
@@ -755,12 +718,18 @@ main {
   flex-wrap: wrap;
 }
 
-/* --- Interactive Taste Studio & Live Barista --- */
+/* --- Interactive Taste Studio Atelier --- */
 .studio-grid {
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  grid-template-columns: 1fr;
   gap: 28px;
   align-items: stretch;
+}
+
+.atelier-card {
+  max-width: 980px;
+  width: 100%;
+  margin-inline: auto;
 }
 
 .studio-card {
@@ -773,8 +742,8 @@ main {
 
 .taste-studio-split {
   display: grid;
-  grid-template-columns: 1fr 248px;
-  gap: 24px;
+  grid-template-columns: 1fr 296px;
+  gap: 32px;
   align-items: center;
 }
 
@@ -2299,13 +2268,23 @@ body.page-enter-up main {
 }
 
 @media (max-width: 767px) {
+  /* Fast crisp cream surfaces on mobile without heavy GPU blur overhead */
+  .site-header,
+  .glass-panel,
+  .scroll-portal-bar,
+  .live-drink-tag {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: var(--cream-50);
+  }
+
   .atelier-pair,
   .taste-studio-split {
     grid-template-columns: 1fr;
   }
 
   .orbital-track {
-    height: 432px;
+    height: 412px;
   }
 
   .orbit-card {

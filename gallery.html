@@ -6,11 +6,14 @@
   <meta name="description" content="Love For Cafe Photo Gallery." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%238E4B22'/%3E%3Cpath d='M11 19h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4Zm11 1h1.5a2.5 2.5 0 0 1 0 5H22' fill='none' stroke='%23FFFDF9' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M16.5 15s-3.5-2.1-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.2-3.5 4.3-3.5 4.3Z' fill='%23FFFDF9'/%3E%3C/svg%3E" />
   <title>Gallery — Love For Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600;1,700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600;1,700&display=swap" /></noscript>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <canvas id="sunlight-canvas" aria-hidden="true"></canvas>
 
   <header class="site-header">
     <div class="container nav-bar">
@@ -23,9 +26,8 @@
               <ellipse cx="0" cy="0" rx="3.4" ry="4.4" fill="#C99846" />
               <path d="M0 -3.5c-1.2 1.8 1.2 3.6 0 7" stroke="#1F1510" stroke-width="1.05" stroke-linecap="round" />
             </g>
-            <path d="M22.2 10.6c-.8-1-2.2-.8-2.4.4-.2 1.2 1.7 2.5 2.4 3 .7-.5 2.6-1.8 2.4-3-.2-1.2-1.6-1.4-2.4-.4Z" fill="#DC2B26" />
-            <path d="M7.5 21.8c4.6-1.7 12.2-2.2 17-0.8" stroke="#DC2B26" stroke-width="1.9" stroke-linecap="round" />
-            <path d="M11 25h10" stroke="#FAF2E3" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+            <path d="M8 21.5h16" stroke="#FAF2E3" stroke-width="1.4" stroke-linecap="round" opacity="0.9" />
+            <path d="M11 24.8h10" stroke="#C99846" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
           </svg>
         </span>
         <span class="brand-meta">
@@ -35,9 +37,9 @@
 
       <ul id="nav-links" class="nav-links">
         <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="menu.html">Menu</a></li>
         <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
 
@@ -65,17 +67,17 @@
       <div class="container">
         <div class="gallery-grid">
           <figure class="gallery-card glass-panel">
-            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Cup photo" data-lightbox-src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" data-lightbox-title="Coffee Cup">
-              <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Coffee Cup" loading="lazy" />
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Cup photo" data-lightbox-src="assets/drink_cappuccino.jpg" data-lightbox-title="Cappuccino Cup">
+              <img src="assets/drink_cappuccino.jpg" alt="Love For Cafe Cappuccino Cup" loading="lazy" />
             </div>
-            <figcaption class="gallery-caption"><span>Coffee Cup</span><span class="mono muted" style="font-size: 0.75rem;">01</span></figcaption>
+            <figcaption class="gallery-caption"><span>Cappuccino Cup</span><span class="mono muted" style="font-size: 0.75rem;">01</span></figcaption>
           </figure>
 
           <figure class="gallery-card glass-panel">
-            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Shop photo" data-lightbox-src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" data-lightbox-title="Coffee Shop">
-              <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee Shop" loading="lazy" />
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Iced Brew Patio photo" data-lightbox-src="assets/drink_iced.jpg" data-lightbox-title="Sunlit Patio Brew">
+              <img src="assets/drink_iced.jpg" alt="Love For Cafe Iced Cold Brew" loading="lazy" />
             </div>
-            <figcaption class="gallery-caption"><span>Coffee Shop</span><span class="mono muted" style="font-size: 0.75rem;">02</span></figcaption>
+            <figcaption class="gallery-caption"><span>Patio Cold Brew</span><span class="mono muted" style="font-size: 0.75rem;">02</span></figcaption>
           </figure>
 
           <figure class="gallery-card glass-panel">
@@ -93,10 +95,10 @@
           </figure>
 
           <figure class="gallery-card glass-panel">
-            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Coffee Shop Interior photo" data-lightbox-src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85" data-lightbox-title="Coffee Shop Interior">
-              <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=85" alt="Coffee Shop Interior" loading="lazy" />
+            <div class="gallery-frame" role="button" tabindex="0" aria-label="View Morning Croissant photo" data-lightbox-src="assets/pastry_croissant.jpg" data-lightbox-title="Morning Croissant">
+              <img src="assets/pastry_croissant.jpg" alt="Flaky Butter Croissant" loading="lazy" />
             </div>
-            <figcaption class="gallery-caption"><span>Interior</span><span class="mono muted" style="font-size: 0.75rem;">05</span></figcaption>
+            <figcaption class="gallery-caption"><span>Butter Croissant</span><span class="mono muted" style="font-size: 0.75rem;">05</span></figcaption>
           </figure>
 
           <figure class="gallery-card glass-panel">
@@ -135,9 +137,9 @@
       </div>
       <nav class="footer-links" aria-label="Footer navigation">
         <a href="index.html">Home</a>
-        <a href="about.html">About</a>
         <a href="menu.html">Menu</a>
         <a href="gallery.html">Gallery</a>
+        <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
       </nav>
       <div class="social-row">
